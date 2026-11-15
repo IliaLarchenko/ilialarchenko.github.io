@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <title>Ilia Larchenko | AI/ML Leader &amp; Robotics Researcher</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AI/ML leader and independent robotics researcher. Winner of the NeurIPS 2025 BEHAVIOR Challenge, 1st in simulation / 2nd on real hardware at ICRA LeHome 2026, Kaggle global top-20, Director of Data Science at Agoda.">
+  <meta name="description" content="AI/ML leader and independent robotics researcher. Winner of the CoRL 2026 RoboEval Challenge and the NeurIPS 2025 BEHAVIOR Challenge, 1st in simulation / 2nd on real hardware at ICRA LeHome 2026, Kaggle global top-20, Director of Data Science at Agoda.">
   <meta name="author" content="Ilia Larchenko">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://ilialarchenko.com/">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Ilia Larchenko">
   <meta property="og:title" content="Ilia Larchenko | AI/ML Leader &amp; Robotics Researcher">
-  <meta property="og:description" content="AI/ML leader and independent robotics researcher. Winner of the NeurIPS 2025 BEHAVIOR Challenge, 1st in simulation / 2nd on real hardware at ICRA LeHome 2026, Kaggle global top-20, Director of Data Science at Agoda.">
+  <meta property="og:description" content="AI/ML leader and independent robotics researcher. Winner of the CoRL 2026 RoboEval Challenge and the NeurIPS 2025 BEHAVIOR Challenge, 1st in simulation / 2nd on real hardware at ICRA LeHome 2026, Kaggle global top-20, Director of Data Science at Agoda.">
   <meta property="og:url" content="https://ilialarchenko.com/">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://ilialarchenko.com/assets/og-image.png">
@@ -31,7 +31,7 @@
   <meta name="twitter:site" content="@IliaLarchenko">
   <meta name="twitter:creator" content="@IliaLarchenko">
   <meta name="twitter:title" content="Ilia Larchenko | AI/ML Leader &amp; Robotics Researcher">
-  <meta name="twitter:description" content="AI/ML leader and independent robotics researcher. NeurIPS 2025 BEHAVIOR Challenge winner, 1st sim / 2nd real at ICRA LeHome 2026, Kaggle global top-20, Director of Data Science at Agoda.">
+  <meta name="twitter:description" content="AI/ML leader and independent robotics researcher. CoRL 2026 RoboEval and NeurIPS 2025 BEHAVIOR Challenge winner, 1st sim / 2nd real at ICRA LeHome 2026, Kaggle global top-20, Director of Data Science at Agoda.">
   <meta name="twitter:image" content="https://ilialarchenko.com/assets/og-image.png">
   <meta name="twitter:image:alt" content="Ilia Larchenko — AI/ML leader and independent robotics researcher.">
 
@@ -48,12 +48,14 @@
     "familyName": "Larchenko",
     "url": "https://ilialarchenko.com/",
     "image": "https://ilialarchenko.com/assets/og-image.png",
-    "description": "AI/ML leader and independent robotics researcher. Director of Data Science at Agoda. Winner of the NeurIPS 2025 BEHAVIOR Challenge; 1st in simulation and 2nd on real hardware at the ICRA 2026 LeHome Challenge; Kaggle global top-20.",
+    "description": "AI/ML leader and independent robotics researcher. Director of Data Science at Agoda. Winner of the CoRL 2026 RoboEval Challenge and the NeurIPS 2025 BEHAVIOR Challenge; 1st in simulation and 2nd on real hardware at the ICRA 2026 LeHome Challenge; Kaggle global top-20.",
     "jobTitle": "Director of Data Science",
     "worksFor": { "@type": "Organization", "name": "Agoda" },
     "knowsAbout": ["Robotics", "Reinforcement learning", "Imitation learning", "Vision-language-action models", "Sim-to-real transfer", "Robot manipulation", "Machine learning", "Data science"],
     "award": [
+      "1st place, RoboEval Challenge (CoRL 2026)",
       "1st place, BEHAVIOR Challenge (NeurIPS 2025)",
+      "Open Source prize, BEHAVIOR Challenge 2026",
       "1st place simulation round and 2nd place real-robot final, LeHome Challenge (ICRA 2026)",
       "3rd place, Abstraction and Reasoning Challenge (Kaggle 2020)",
       "Kaggle Competitions Master, peak global top-20"
@@ -275,6 +277,7 @@
       color: var(--fg-2);
     }
     .tile-name p.creds .sep { color: var(--fg-3); margin: 0 4px; }
+    .tile-name p.creds .item { white-space: nowrap; }
     .tile-photo {
       padding: 0;
       overflow: hidden;
@@ -307,6 +310,10 @@
       font-weight: 400;
       margin: 0 3px;
     }
+
+    /* Competition tiles — three per row, so the result + short name stay on one line */
+    .tile-award .num { font-size: clamp(19px, 2.1vw, 23px); white-space: nowrap; }
+    .tile-award .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
       @media (max-width: 720px) {
       .bento-top { grid-template-columns: 1fr; }
@@ -653,6 +660,36 @@
       font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em;
       text-transform: uppercase; color: var(--fg-3); margin-top: 4px;
     }
+    .award-card .award-media.wide { aspect-ratio: 1280 / 638; align-self: center; }
+    .award-card .award-media.fit { align-self: center; }
+    .award-card p a.inline { color: var(--fg-1); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+    .award-card p a.inline:hover { text-decoration-color: var(--fg-1); }
+
+    /* BEHAVIOR 2025 → 2026: one card, two editions, year at the start of each title */
+    .award-card h3 .h3-years {
+      font-family: var(--font-mono); font-size: 13px; font-weight: 600;
+      letter-spacing: 0.06em; color: var(--fg-3);
+      margin-left: 6px; white-space: nowrap; vertical-align: 0.2em;
+    }
+    .editions { display: flex; flex-direction: column; }
+    .edition { padding: 12px 0 14px; border-top: 1px solid var(--line-soft); }
+    .edition:last-child { border-bottom: 1px solid var(--line-soft); }
+    .edition .ed-year {
+      font-family: var(--font-mono); font-size: 12.5px; font-weight: 600;
+      letter-spacing: 0.06em; color: var(--accent); margin-right: 10px;
+    }
+    .edition .ed-head { font-size: 14.5px; font-weight: 600; color: var(--fg-1); margin-bottom: 4px; }
+    .edition .ed-head .ed-venue { font-weight: 400; color: var(--fg-3); }
+    .edition p { font-size: 14px; }
+    .award-card .award-links.sm { margin-top: 10px; gap: 6px; }
+    .award-card .award-links.sm a { font-size: 12.5px; padding: 5px 11px; }
+    .award-card .award-media .year-tag {
+      position: absolute; right: 10px; top: 10px;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--accent); color: #fff; padding: 3px 7px; border-radius: 3px;
+    }
+
     @media (max-width: 760px) {
       .award-card { grid-template-columns: 1fr; gap: 20px; padding: 22px; }
       .award-card .award-media { width: 100%; }
@@ -753,7 +790,7 @@
         <div class="tile tile-name">
           <h1>Ilia<br>Larchenko<span class="accent">.</span></h1>
           <p class="tagline">AI/ML leader and independent robotics researcher.</p>
-          <p class="creds">NeurIPS BEHAVIOR '25 winner<span class="sep">·</span>ICRA LeHome '26: 1st sim / 2nd real<span class="sep">·</span>Kaggle global top-20<span class="sep">·</span>Director @ Agoda</p>
+          <p class="creds"><span class="item">CoRL RoboEval '26 winner</span><span class="sep">·</span><wbr><span class="item">NeurIPS BEHAVIOR '25 winner</span><span class="sep">·</span><wbr><span class="item">ICRA LeHome '26: 1st sim / 2nd real</span><span class="sep">·</span><wbr><span class="item">Kaggle global top-20</span><span class="sep">·</span><wbr><span class="item">Director @ Agoda</span></p>
         </div>
 
         <!-- Photo -->
@@ -778,31 +815,37 @@
           <div class="sub">Competitions Master · 25 medals</div>
         </a>
 
-        <!-- BEHAVIOR award -->
-        <a href="#research" data-size="wide" class="tile tile-stat" style="text-decoration:none;">
-          <span class="meta">🏆 NeurIPS 2025</span>
-          <div class="num"><span class="accent">1<span class="ord">st</span> place</span> · <span class="src">BEHAVIOR Challenge</span></div>
-          <div class="sub">50 long-horizon household tasks · VLA policy</div>
+        <!-- Competition row: three tiles, newest first; each jumps to its card -->
+        <a href="#roboeval" class="tile tile-stat tile-award" style="text-decoration:none;">
+          <span class="meta">🏆 CoRL 2026</span>
+          <div class="num"><span class="accent">1<span class="ord">st</span> place</span> · <span class="src">RoboEval</span></div>
+          <div class="sub">Solo · 8 bimanual tasks · VLA + RL</div>
         </a>
 
-        <!-- LeHome award — mirrors BEHAVIOR; rounds (small) · LeHome Challenge -->
-        <a href="#research" data-size="wide" class="tile tile-stat tile-lehome" style="text-decoration:none;">
+        <a href="#behavior" class="tile tile-stat tile-award" style="text-decoration:none;">
+          <span class="meta">🏆 NeurIPS 2025</span>
+          <div class="num"><span class="accent">1<span class="ord">st</span> place</span> · <span class="src">BEHAVIOR</span></div>
+          <div class="sub">+ 2026 Open Source prize</div>
+        </a>
+
+        <!-- LeHome: rounds (small) · LeHome -->
+        <a href="#lehome" class="tile tile-stat tile-award tile-lehome" style="text-decoration:none;">
           <span class="meta">🏆 ICRA 2026</span>
-          <div class="num"><span class="accent rounds-inline">1<span class="ord">st</span> sim <span class="bar">|</span> 2<span class="ord">nd</span> real</span> · <span class="src">LeHome Challenge</span></div>
-          <div class="sub">Solo entry · bimanual garment folding · VLA + RL</div>
+          <div class="num"><span class="accent rounds-inline">1<span class="ord">st</span> sim <span class="bar">|</span> 2<span class="ord">nd</span> real</span> · <span class="src">LeHome</span></div>
+          <div class="sub">Solo · garment folding · VLA + RL</div>
         </a>
 
         <!-- GitHub stars -->
         <a href="https://github.com/IliaLarchenko" target="_blank" rel="noopener noreferrer" class="tile tile-stat" style="text-decoration:none;">
           <span class="meta">GitHub</span>
-          <div class="num"><span class="accent">1000<span class="plus">+</span></span> · <span class="src">GitHub stars</span></div>
+          <div class="num"><span class="accent">1100<span class="plus">+</span></span> · <span class="src">GitHub stars</span></div>
           <div class="sub">Across open-source repos</div>
         </a>
 
         <!-- YouTube -->
         <a href="https://www.youtube.com/@ilialarchenko" target="_blank" rel="noopener noreferrer" class="tile tile-stat" style="text-decoration:none;">
           <span class="meta">YouTube</span>
-          <div class="num"><span class="accent">7K<span class="plus">+</span></span> · <span class="src">YouTube subs</span></div>
+          <div class="num"><span class="accent">8K<span class="plus">+</span></span> · <span class="src">YouTube subs</span></div>
           <div class="sub">Technical robotics &amp; AI videos</div>
         </a>
 
@@ -833,7 +876,7 @@
     <div class="about-grid">
       <p>I'm Ilia Larchenko, an <span class="accent">AI/ML leader</span> and <span class="accent">independent robotics researcher</span> based in Bangkok.</p>
       <p>At Agoda, I lead multiple Data Science and Machine Learning teams working across pricing, bidding, LTV attribution, experimentation, FinTech, bot detection, and LLM agents. I combine organizational leadership with hands-on technical and system-architecture work.</p>
-      <p>I also conduct independent robotics research, focusing on reinforcement learning, imitation learning, VLA models, sim2real, and real-world manipulation. Recent results include winning the NeurIPS 2025 BEHAVIOR Challenge and placing 1st in simulation and 2nd on real hardware in the ICRA 2026 LeHome Challenge. Earlier, I reached the global top-20 on Kaggle.</p>
+      <p>I also conduct independent robotics research, focusing on reinforcement learning, imitation learning, VLA models, sim2real, and real-world manipulation. Recent results include winning the RoboEval Challenge at CoRL 2026 and the NeurIPS 2025 BEHAVIOR Challenge, and placing 1st in simulation and 2nd on real hardware in the ICRA 2026 LeHome Challenge. Earlier, I reached the global top-20 on Kaggle.</p>
       <p>I publish code, technical reports, experiments, and detailed videos through GitHub, arXiv, this website, and YouTube.</p>
     </div>
   </div>
@@ -913,7 +956,73 @@
 
     <div class="award-list">
 
-      <article class="award-card featured">
+      <article class="award-card featured" id="roboeval">
+        <div class="award-body">
+          <div class="award-eyebrow"><span class="place">🥇 1st place</span><span>CoRL · 2026</span></div>
+          <h3>RoboEval Challenge</h3>
+          <p>Solo entry. Eight bimanual tasks in MuJoCo, scored on success and on how the robot moves: safety, efficiency and two-arm coordination, compared with human demos. One π0.5-based VLA for all eight tasks, trained with my off-policy RL loop from LeHome plus scripted demos: <b>99.6%</b> success rate and a <b>0.988 / 1.000</b> final score, the only end-to-end learned policy in the top 3.</p>
+          <div class="award-tags">
+            <span>VLA</span><span>Off-policy RL</span><span>Bimanual</span><span>Inference tuning</span>
+          </div>
+          <div class="award-links">
+            <a href="projects/roboeval2026/" target="_blank" rel="noopener noreferrer">Solution blog ↗</a>
+            <a href="https://github.com/IliaLarchenko/RoboEvalSolution" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            <a class="subtle" href="https://robo-eval.github.io/challenge.html" target="_blank" rel="noopener noreferrer">Challenge ↗</a>
+          </div>
+        </div>
+        <div class="award-media wide">
+          <div class="frame click-to-load award-frame" data-yt-id="3N8kYqua924" data-yt-title="RoboEval 2026 — one policy, eight tasks">
+            <img src="projects/roboeval2026/videos/hero_grid.jpg" alt="The policy doing all eight RoboEval tasks" loading="lazy">
+            <span class="play-btn" aria-hidden="true"></span>
+            <span class="yt-tag">YT</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="award-card featured" id="behavior">
+        <div class="award-body">
+          <div class="award-eyebrow"><span class="place">🥇 1st place 2025</span><span class="place">🏆 Open Source prize 2026</span></div>
+          <h3>BEHAVIOR Challenge <span class="h3-years">2025 → 2026</span></h3>
+          <p>Long-horizon household tasks in simulation, organized by the <a class="inline" href="https://behavior.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford Vision &amp; Learning Lab</a>. We won the first edition, and extended our open-sourced solution a year later!</p>
+          <div class="editions">
+            <div class="edition">
+              <div class="ed-body">
+                <div class="ed-head"><span class="ed-year">2025</span>🥇 1st place <span class="ed-venue">· NeurIPS</span></div>
+                <p>50 tasks. Our team of three trained a modified π0.5 VLA policy on demonstrations and won the challenge.</p>
+                <div class="award-links sm">
+                  <a href="https://robot-learning-collective.github.io/winning-behavior-1k-challenge" target="_blank" rel="noopener noreferrer">Blog ↗</a>
+                  <a href="https://arxiv.org/abs/2512.06951" target="_blank" rel="noopener noreferrer">Tech report ↗</a>
+                  <a href="https://github.com/IliaLarchenko/behavior-1k-solution" target="_blank" rel="noopener noreferrer">Code ↗</a>
+                </div>
+              </div>
+            </div>
+            <div class="edition">
+              <div class="ed-body">
+                <div class="ed-head"><span class="ed-year">2026</span>🏆 Open Source prize, 9th of 57 <span class="ed-venue">· CoRL</span></div>
+                <p>The challenge doubled to 100 tasks. We grew our 2025 policy into one checkpoint for all of them (0.260 → 0.392) and handed the 14 hardest tasks to a GPT-6 Astra coding agent with in-context learning: <b>0.446</b> overall, 1st among independent teams. The top two teams (among many others) both built on our 2025 solution.</p>
+                <div class="award-links sm">
+                  <a href="https://robot-learning-collective.github.io/behavior-1k-2026/" target="_blank" rel="noopener noreferrer">Blog ↗</a>
+                  <a href="https://arxiv.org/abs/2611.14432" target="_blank" rel="noopener noreferrer">Tech report ↗</a>
+                  <a href="https://github.com/Robot-Learning-Collective/behavior-1k-solution-2026" target="_blank" rel="noopener noreferrer">Code ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="award-tags">
+            <span>VLA</span><span>π0.5</span><span>Long-horizon</span><span>Coding agents</span>
+          </div>
+        </div>
+        <div class="award-media fit">
+          <div class="frame click-to-load award-frame" data-yt-id="ksOAlSHDKFE" data-yt-title="BEHAVIOR Challenge — winning solution">
+            <img referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/ksOAlSHDKFE/hqdefault.jpg" alt="" loading="lazy">
+            <span class="play-btn" aria-hidden="true"></span>
+            <span class="yt-tag">YT</span>
+            <span class="year-tag">2025</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="award-card featured" id="lehome">
         <div class="award-body">
           <div class="award-eyebrow"><span class="place">🥇 1st / 62 simulation</span><span class="place silver">🥈 2nd real-world</span><span>ICRA · 2026</span></div>
           <h3>LeHome Challenge</h3>
@@ -931,29 +1040,6 @@
         <div class="award-media">
           <div class="frame click-to-load award-frame" data-yt-id="_LBU3ue0CpU" data-yt-title="LeHome Challenge — solution overview">
             <img referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/_LBU3ue0CpU/hqdefault.jpg" alt="" loading="lazy">
-            <span class="play-btn" aria-hidden="true"></span>
-            <span class="yt-tag">YT</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="award-card featured">
-        <div class="award-body">
-          <div class="award-eyebrow"><span class="place">🥇 1st place</span><span>NeurIPS · 2025</span></div>
-          <h3>BEHAVIOR Challenge</h3>
-          <p>Winner of the BEHAVIOR Challenge at NeurIPS 2025, organized by the Stanford Vision &amp; Learning lab: 50 long-horizon household tasks in simulation. Our team of three trained a modified Pi0.5 VLA policy on demonstrations and released the tech report on arXiv, the code, and a detailed video.</p>
-          <div class="award-tags">
-            <span>VLA</span><span>Pi0.5</span><span>Long-horizon</span><span>Imitation learning</span>
-          </div>
-          <div class="award-links">
-            <a href="https://arxiv.org/abs/2512.06951" target="_blank" rel="noopener noreferrer">Tech report ↗</a>
-            <a href="https://github.com/IliaLarchenko/behavior-1k-solution" target="_blank" rel="noopener noreferrer">Code ↗</a>
-            <a class="subtle" href="https://behavior.stanford.edu/" target="_blank" rel="noopener noreferrer">Challenge site ↗</a>
-          </div>
-        </div>
-        <div class="award-media">
-          <div class="frame click-to-load award-frame" data-yt-id="ksOAlSHDKFE" data-yt-title="BEHAVIOR Challenge — winning solution">
-            <img referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/ksOAlSHDKFE/hqdefault.jpg" alt="" loading="lazy">
             <span class="play-btn" aria-hidden="true"></span>
             <span class="yt-tag">YT</span>
           </div>
